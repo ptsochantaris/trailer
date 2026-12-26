@@ -47,7 +47,7 @@ final nonisolated class Repo: DataItem {
             if node.created(in: moc) || node.updated(in: moc) {
                 let json = node.jsonPayload
                 repo.fullName = json.potentialString(named: "nameWithOwner")
-                repo.fork = json.potentialBool(named: "fork") ?? false
+                repo.fork = json.potentialBool(named: "isFork") ?? false
                 repo.webUrl = json.potentialString(named: "url")
                 repo.inaccessible = false
                 repo.archived = json.potentialBool(named: "isArchived") ?? false
